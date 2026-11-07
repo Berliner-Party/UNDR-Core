@@ -88,7 +88,7 @@ if (!function_exists('build_blog_jsonld')) {
     function build_blog_jsonld(array $p, string $lang, string $baseUrl, array $site = []): array
     {
         $base = rtrim($baseUrl, '/');
-        $url  = $base . '/' . ($p['slug'] ?? '') . '/';
+        $url  = $base . ($lang === 'en' ? '' : '/' . $lang) . '/' . ($p['slug'] ?? '') . '/';   // the page in this language
 
         $img = $p['image']['webp'] ?? $p['image']['src'] ?? null;
         if (is_string($img) && $img !== '' && !preg_match('~^https?://~i', $img)) {
@@ -210,7 +210,7 @@ if (!function_exists('build_blog_breadcrumb')) {
             '@context'        => 'https://schema.org',
             '@type'           => 'BreadcrumbList',
             'itemListElement' => [
-                $crumb(1, $home, $base . ($prefix !== '' ? $prefix . '/' : '/')),
+                $crumb(1, $home, $base . ($prefix !== '' ? $prefix : '/')),   // /de (sites canonicalize without the slash)
                 $crumb(2, $news, $base . $prefix . '/news/'),
                 $crumb(3, $title, $base . $prefix . '/' . $slug . '/'),
             ],

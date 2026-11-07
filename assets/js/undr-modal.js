@@ -147,6 +147,11 @@
     setBackgroundInert(false);
     setTimeout(() => { modal.hidden = true; isClosing = false; }, 180);
     if (ARIA_EXPANDED && lastTrigger) { lastTrigger.setAttribute('aria-expanded', 'false'); lastTrigger = null; }
+    // Opened from a deep link (#event=…) there is no trigger to return to:
+    // land on the page's own "More info" button (or <main>) instead of <body>.
+    if (!lastFocus || lastFocus === document.body || !document.contains(lastFocus)) {
+      lastFocus = document.querySelector('[data-open-info]') || document.getElementById('main');
+    }
     if (lastFocus && typeof lastFocus.focus === 'function') {
       lastFocus.focus(SCROLL_LOCK ? { preventScroll: true } : undefined);
     }

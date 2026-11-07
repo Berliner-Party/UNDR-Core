@@ -25,11 +25,19 @@ if (!function_exists('loc_month_short')) {
     }
 }
 
+if (!function_exists('loc_day')) {
+    /** Day of month as the language writes it before a month name: EN "07", DE "7." (German ordinal dot). */
+    function loc_day(DateTime $d): string
+    {
+        return Catalog::lang() === 'de' ? $d->format('j') . '.' : $d->format('d');
+    }
+}
+
 if (!function_exists('loc_short_date')) {
     /** "16 MAY 2026" (hero day pill + upcoming list). */
     function loc_short_date(DateTime $d): string
     {
-        return mb_strtoupper($d->format('d') . ' ' . loc_month_short($d) . ' ' . $d->format('Y'), 'UTF-8');
+        return mb_strtoupper(loc_day($d) . ' ' . loc_month_short($d) . ' ' . $d->format('Y'), 'UTF-8');
     }
 }
 
@@ -45,7 +53,7 @@ if (!function_exists('loc_doors_range')) {
     /** "Fri · 31 Jul · 23:00–06:00" (event-detail doors line). */
     function loc_doors_range(DateTime $start, DateTime $end): string
     {
-        return loc_weekday_short($start) . ' · ' . $start->format('d') . ' ' . loc_month_short($start)
+        return loc_weekday_short($start) . ' · ' . loc_day($start) . ' ' . loc_month_short($start)
             . ' · ' . $start->format('H:i') . '–' . $end->format('H:i');
     }
 }
@@ -54,6 +62,6 @@ if (!function_exists('loc_tix_datetime')) {
     /** "Fri, 31 Jul 2026 · 23:00" (tickets-modal header context). */
     function loc_tix_datetime(DateTime $d): string
     {
-        return loc_weekday_short($d) . ', ' . $d->format('d') . ' ' . loc_month_short($d) . ' ' . $d->format('Y') . ' · ' . $d->format('H:i');
+        return loc_weekday_short($d) . ', ' . loc_day($d) . ' ' . loc_month_short($d) . ' ' . $d->format('Y') . ' · ' . $d->format('H:i');
     }
 }

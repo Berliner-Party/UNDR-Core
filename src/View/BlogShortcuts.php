@@ -395,7 +395,8 @@ final class BlogShortcuts
             if ($baseUrl !== '') $src = EventRepository::assetAbsUrl($src, rtrim($baseUrl, '/'));
             $alt = (string) ($flyer['alt'] ?? '');
             if ($alt === '') $alt = $brand . ': ' . $name . ' — ' . $meta; // flyer text, spoken
-            $img = '<img src="' . h($src) . '" alt="' . h($alt) . '" loading="lazy" decoding="async">';
+            $fw = (int) ($flyer['width'] ?? 1920); $fh = (int) ($flyer['height'] ?? 1080);   // intrinsic size: no layout shift
+            $img = '<img src="' . h($src) . '" alt="' . h($alt) . '" width="' . $fw . '" height="' . $fh . '" sizes="(max-width: 700px) 100vw, 640px" loading="lazy" decoding="async">';
             $webp = (string) ($flyer['webp'] ?? '');
             if ($webp !== '') {
                 if ($baseUrl !== '') $webp = EventRepository::assetAbsUrl($webp, rtrim($baseUrl, '/'));
