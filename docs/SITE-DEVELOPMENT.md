@@ -231,7 +231,7 @@ last-good on failure; re-syncs when `/status` shows the referenced brand moved.
 ## 7. Editing content (events / venues / translations)
 
 **Event content is NOT in this repo.** It lives in the UNDR backend. To add or change an
-event, use the UNDR admin portal or the **UNDR MCP tools** (`upsert_event`, `set_event_flyer`,
+event, use the UNDR admin portal or the **My UNDR MCP tools** (`mcp__my-undr__*` on my.undr.zone: `upsert_event`, `set_event_flyer`,
 `set_event_translation`, `translate_fields`, `publish_event`, `upsert_venue`, …). This site
 picks up published changes on the next `bin/sync.php` run. Locally, run `php bin/sync.php` to pull.
 
